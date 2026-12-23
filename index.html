@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071426">
-  <meta name="description" content="Chitransh Ganesh Yadav â€” student, web developer and coder. Explore personal websites, public projects and professional work.">
+  <meta name="description" content="Chitransh Ganesh Yadav — student, web developer and coder. Explore personal websites, public projects and professional work.">
   <meta name="keywords" content="Chitransh Ganesh Yadav, web developer, student portfolio, Indian coder, HTML, CSS, JavaScript, projects">
   <meta name="author" content="Chitransh Ganesh Yadav">
   <!-- Google Search Console verification: keep this tag only if Google provided this exact token for this HTML site. -->
   <meta name="google-site-verification" content="4vteyLlE4gvchg2YivQhFbvIZyVtuxNNYJQQmAZFMX4">
-  <title>Chitransh Ganesh Yadav â€” Web Developer & Coder</title>
+  <title>Chitransh Ganesh Yadav—Web Developer & Coder</title>
   <link rel="icon" href="chitransh.png" type="image/png">
   <link rel="apple-touch-icon" href="chitransh.png">
   <meta property="og:title" content="Chitransh Ganesh Yadav â€” Creator of Web Projects">
@@ -30,491 +30,186 @@
   </script>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #06101f;
-      --panel: rgba(11, 31, 56, .64);
-      --panel-strong: rgba(12, 38, 69, .88);
-      --line: rgba(91, 183, 255, .23);
-      --blue: #48baff;
-      --cyan: #69f0ff;
-      --text: #eef7ff;
-      --muted: #9eb5cd;
-      --shadow: 0 18px 55px rgba(0, 0, 0, .28);
+      color-scheme: light;
+      --page: #f4f6f3;
+      --surface: rgba(255,255,255,.78);
+      --surface-hover: #ffffff;
+      --ink: #17251f;
+      --muted: #65746c;
+      --line: rgba(31,62,47,.13);
+      --accent: #236b55;
+      --accent-soft: #dcefe6;
+      --shadow: 0 12px 34px rgba(28,55,42,.07);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0; min-height: 100vh; color: var(--text);
+      margin: 0; min-height: 100vh; color: var(--ink);
       background:
-        radial-gradient(ellipse at 15% 5%, rgba(0, 128, 255, .19), transparent 36rem),
-        radial-gradient(ellipse at 85% 35%, rgba(0, 230, 255, .09), transparent 32rem),
-        var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6; overflow-x: hidden;
+        radial-gradient(circle at 12% 8%, rgba(119,190,155,.18), transparent 27rem),
+        radial-gradient(circle at 90% 82%, rgba(169,190,177,.20), transparent 30rem),
+        var(--page);
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      overflow-x: hidden;
     }
     body::before {
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background-image: linear-gradient(rgba(120, 190, 255, .035) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(120, 190, 255, .035) 1px, transparent 1px);
-      background-size: 42px 42px;
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      opacity: .35;
+      background-image: linear-gradient(rgba(31,62,47,.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(31,62,47,.035) 1px, transparent 1px);
+      background-size: 34px 34px;
       mask-image: linear-gradient(to bottom, black, transparent 85%);
     }
-    a { color: inherit; text-decoration: none; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-    .topbar {
-      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(18px);
-      background: rgba(5, 15, 29, .78); border-bottom: 1px solid rgba(114, 190, 255, .13);
+    .shell { width: min(850px, calc(100% - 36px)); margin: 0 auto; padding: 54px 0 42px; }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:38px; }
+    .mark { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; }
+    .mark-symbol { width:30px; height:30px; display:grid; place-items:center; border-radius:10px; color:#fff; background:var(--accent); font-weight:700; letter-spacing:-.04em; }
+    .status { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; }
+    .status::before { content:""; width:7px; height:7px; border-radius:50%; background:#4a9a72; box-shadow:0 0 0 4px rgba(74,154,114,.12); }
+    .list { display:grid; gap:12px; }
+    .site {
+      display:grid; grid-template-columns:54px minmax(0,1fr) auto; align-items:center; gap:18px;
+      min-height:100px; padding:18px 20px; border:1px solid var(--line); border-radius:17px;
+      background:var(--surface); box-shadow:var(--shadow); backdrop-filter:blur(12px);
+      animation: rise .65s both; animation-delay:var(--delay,0ms);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;
     }
-    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.03em; }
-    .brand-mark {
-      width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px;
-      color: #00111f; font-weight: 900; background: linear-gradient(135deg, var(--cyan), var(--blue));
-      box-shadow: 0 0 25px rgba(72, 186, 255, .25);
+    .site:hover { transform:translateY(-3px); background:var(--surface-hover); border-color:rgba(35,107,85,.34); box-shadow:0 17px 40px rgba(28,55,42,.11); }
+    .number { color:#8a9a91; font:600 .73rem/1 "Space Grotesk",sans-serif; letter-spacing:.12em; }
+    .site-name {
+      margin:0; font-family:"Orbitron","Arial Black",sans-serif; font-size:clamp(.9rem,2.5vw,1.15rem);
+      line-height:1.35; letter-spacing:.055em; font-weight:700; text-transform:uppercase; overflow-wrap:anywhere;
     }
-    .brand small { display: block; color: var(--muted); font-weight: 500; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
-    .nav-links { display: flex; align-items: center; gap: 24px; color: #c4d8eb; font-size: .9rem; }
-    .nav-links a { transition: color .2s ease; }
-    .nav-links a:hover { color: var(--cyan); }
-    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--panel); color: white; padding: 9px 12px; border-radius: 10px; }
-    .hero { min-height: 590px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 54px; padding-block: 78px 72px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--cyan); font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .15em; }
-    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
-    h1 { margin: 18px 0; max-width: 760px; font-size: clamp(2.7rem, 6vw, 5.1rem); line-height: 1.02; letter-spacing: -.065em; }
-    .gradient-text { color: transparent; background: linear-gradient(95deg, #fff 5%, #81d8ff 50%, #61f3ff 100%); background-clip: text; -webkit-background-clip: text; }
-    .hero-copy { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 12px; padding: 12px 17px; font-weight: 700; font-size: .92rem; border: 1px solid var(--line); transition: transform .2s, box-shadow .2s, border-color .2s; }
-    .btn:hover { transform: translateY(-2px); border-color: rgba(105, 240, 255, .6); }
-    .btn-primary { color: #031320; background: linear-gradient(110deg, #65e7ff, #58b9ff); border-color: transparent; box-shadow: 0 8px 28px rgba(47, 174, 255, .18); }
-    .btn-quiet { background: rgba(13, 36, 62, .52); }
-    .hero-visual { position: relative; display: grid; place-items: center; min-height: 350px; }
-    .orb { position: absolute; width: min(330px, 75vw); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(101, 220, 255, .22); box-shadow: inset 0 0 65px rgba(0, 157, 255, .1), 0 0 70px rgba(0, 157, 255, .08); }
-    .orb::before, .orb::after { content: ""; position: absolute; inset: 14%; border: 1px solid rgba(101, 220, 255, .24); border-radius: 50%; transform: rotateX(65deg) rotate(-25deg); }
-    .orb::after { inset: 2%; transform: rotateX(65deg) rotate(55deg); border-color: rgba(101, 220, 255, .15); }
-    .profile-card { position: relative; width: min(300px, 82%); padding: 28px; border: 1px solid rgba(117, 204, 255, .3); border-radius: 24px; background: linear-gradient(145deg, rgba(18, 53, 86, .82), rgba(5, 20, 39, .83)); backdrop-filter: blur(20px); box-shadow: var(--shadow), 0 0 40px rgba(33, 166, 255, .08); }
-    .avatar { width: 66px; height: 66px; display: grid; place-items: center; border-radius: 20px; font-size: 1.55rem; font-weight: 850; color: #031320; background: linear-gradient(135deg, var(--cyan), var(--blue)); margin-bottom: 22px; }
-    .profile-card h2 { font-size: 1.22rem; margin: 0 0 5px; }
-    .profile-card p { margin: 0; color: var(--muted); font-size: .9rem; }
-    .mini-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 19px; }
-    .tag { padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: #bfe9ff; font-size: .73rem; background: rgba(35, 112, 168, .1); }
-    section { padding-block: 66px; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 27px; }
-    .section-kicker { color: var(--cyan); font-size: .76rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; }
-    h2.section-title { margin: 6px 0 0; font-size: clamp(1.8rem, 4vw, 2.55rem); letter-spacing: -.045em; line-height: 1.15; }
-    .section-description { max-width: 470px; margin: 0; color: var(--muted); font-size: .94rem; }
-    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
-    .project-card {
-      display: flex; flex-direction: column; min-height: 250px; padding: 23px; border-radius: 19px;
-      border: 1px solid var(--line); background: linear-gradient(145deg, rgba(14, 39, 66, .72), rgba(7, 22, 41, .64));
-      box-shadow: 0 12px 36px rgba(0, 0, 0, .1); transition: transform .22s, border-color .22s, background .22s;
+    .site-type { margin-top:5px; color:var(--muted); font-size:.72rem; letter-spacing:.04em; }
+    .open-button {
+      display:inline-flex; align-items:center; justify-content:center; gap:11px; min-width:112px;
+      padding:11px 15px; border:1px solid rgba(35,107,85,.17); border-radius:10px;
+      color:#fff; background:var(--accent); font:600 .78rem "Space Grotesk",sans-serif;
+      letter-spacing:.04em; text-decoration:none; transition:background .2s, transform .2s, box-shadow .2s;
     }
-    .project-card:hover { transform: translateY(-5px); border-color: rgba(92, 208, 255, .55); background: linear-gradient(145deg, rgba(18, 52, 86, .85), rgba(7, 22, 41, .8)); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-    .project-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; color: var(--cyan); background: rgba(49, 163, 232, .12); border: 1px solid rgba(96, 194, 255, .2); }
-    .project-icon svg { width: 21px; height: 21px; }
-    .type-label { font-size: .7rem; letter-spacing: .09em; text-transform: uppercase; color: #91abc5; }
-    .project-card h3 { margin: 0 0 8px; font-size: 1.12rem; letter-spacing: -.02em; }
-    .project-card p { margin: 0 0 22px; color: var(--muted); font-size: .9rem; }
-    .card-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: var(--cyan); font-size: .88rem; font-weight: 750; }
-    .card-link span { transition: transform .2s; }
-    .card-link:hover span { transform: translateX(4px); }
-    .empty-card { border-style: dashed; background: rgba(8, 25, 44, .34); }
-    .empty-card .project-icon { color: #a8c3dc; }
-    .about-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 28px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); }
-    .about-panel h3 { margin: 0 0 10px; font-size: 1.15rem; }
-    .about-panel p { margin: 0; color: var(--muted); }
-    .skill-list { display: flex; flex-wrap: wrap; gap: 9px; align-content: start; }
-    .skill { border: 1px solid var(--line); background: rgba(24, 68, 103, .34); border-radius: 10px; padding: 9px 12px; color: #cfeaff; font-size: .84rem; }
-    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px; border: 1px solid rgba(88, 192, 255, .25); border-radius: 22px; background: linear-gradient(110deg, rgba(15, 60, 95, .54), rgba(8, 26, 47, .75)); }
-    .contact-panel h2 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -.035em; }
-    .contact-panel p { margin: 0; color: var(--muted); }
-    footer { padding: 28px 0 36px; color: #829bb5; font-size: .82rem; border-top: 1px solid rgba(114, 190, 255, .12); }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .back-top { color: var(--cyan); }
-    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
-    @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 62px; }
-      .hero-visual { min-height: 300px; }
-      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .section-head { align-items: start; flex-direction: column; }
+    .open-button:hover { background:#174e3d; transform:translateY(-1px); box-shadow:0 7px 18px rgba(35,107,85,.2); }
+    .open-button span { font-size:1rem; line-height:0; }
+    a:focus-visible { outline:3px solid #80bca2; outline-offset:4px; }
+    .more-sites { margin-top:14px; border:1px solid var(--line); border-radius:15px; background:rgba(255,255,255,.62); box-shadow:var(--shadow); overflow:hidden; }
+    .more-sites summary { display:flex; align-items:center; gap:11px; padding:17px 20px; color:var(--accent); cursor:pointer; list-style:none; font:700 .78rem "Space Grotesk",sans-serif; letter-spacing:.09em; }
+    .more-sites summary::-webkit-details-marker { display:none; }
+    .more-sites summary > span { display:grid; place-items:center; width:24px; height:24px; border-radius:8px; background:var(--accent-soft); font-size:1rem; }
+    .more-sites summary small { margin-left:auto; color:var(--muted); font-size:.67rem; }
+    .more-sites[open] summary { border-bottom:1px solid var(--line); }
+    .more-options { padding:5px 15px 10px; }
+    .more-option { display:flex; align-items:center; gap:13px; padding:12px 5px; color:var(--ink); text-decoration:none; font:600 .76rem "Space Grotesk",sans-serif; letter-spacing:.035em; border-bottom:1px solid rgba(31,62,47,.08); transition:color .2s, padding .2s; }
+    .more-option:last-child { border-bottom:0; }
+    .more-option:hover { color:var(--accent); padding-left:10px; }
+    .more-option span { color:#8a9a91; font-size:.68rem; }
+    .more-option b { margin-left:auto; color:var(--accent); font-size:.95rem; }
+    footer { margin-top:28px; padding:17px 2px 0; color:#849188; font-size:.72rem; letter-spacing:.035em; text-align:center; }
+    .lock-dialog { width:min(390px, calc(100% - 32px)); padding:26px; border:1px solid var(--line); border-radius:18px; color:var(--ink); background:#fbfdfb; box-shadow:0 24px 80px rgba(18,40,29,.22); }
+    .lock-dialog::backdrop { background:rgba(18,32,25,.48); backdrop-filter:blur(5px); }
+    .lock-dialog h2 { margin:0 0 7px; font:700 1.08rem "Space Grotesk",sans-serif; letter-spacing:.02em; }
+    .lock-dialog p { margin:0 0 17px; color:var(--muted); font-size:.86rem; }
+    .lock-dialog input { width:100%; padding:12px 13px; border:1px solid var(--line); border-radius:10px; background:white; color:var(--ink); font:inherit; outline:none; }
+    .lock-dialog input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(35,107,85,.12); }
+    .lock-actions { display:flex; justify-content:flex-end; gap:9px; margin-top:17px; }
+    .lock-actions button { padding:10px 14px; border:1px solid var(--line); border-radius:9px; background:#edf3ef; color:var(--ink); font:600 .8rem "Space Grotesk",sans-serif; cursor:pointer; }
+    .lock-actions button[type="submit"] { color:white; background:var(--accent); border-color:var(--accent); }
+    .lock-error { min-height:1.2em; margin-top:9px !important; color:#b43d3d !important; font-size:.78rem !important; }
+    @keyframes rise { from { opacity:0; transform:translateY(13px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:560px) {
+      .shell { width:calc(100% - 24px); padding-top:30px; }
+      .topline { margin-bottom:24px; }
+      .site { grid-template-columns:32px minmax(0,1fr); gap:12px; padding:16px 14px; }
+      .open-button { grid-column:2; justify-self:start; min-width:104px; padding:10px 13px; }
+      .site-name { font-size:.92rem; }
     }
-    @media (max-width: 600px) {
-      .wrap { width: min(100% - 28px, 1120px); }
-      .nav { min-height: 66px; }
-      .menu-toggle { display: inline-flex; }
-      .nav-links { display: none; position: absolute; top: 66px; left: 14px; right: 14px; padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: rgba(5, 17, 33, .97); flex-direction: column; align-items: stretch; gap: 0; box-shadow: var(--shadow); }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 11px 7px; }
-      .brand { font-size: .92rem; }
-      .hero { min-height: auto; padding-block: 55px 35px; }
-      h1 { font-size: clamp(2.55rem, 12vw, 4rem); }
-      .hero-copy { font-size: 1rem; }
-      .hero-visual { min-height: 285px; }
-      section { padding-block: 48px; }
-      .cards { grid-template-columns: 1fr; }
-      .project-card { min-height: 220px; }
-      .about-panel { grid-template-columns: 1fr; padding: 22px; }
-      .contact-panel, .footer-inner { align-items: flex-start; flex-direction: column; }
-      .contact-panel { padding: 23px; }
-    }
-
-    /* Professional project slider - added without changing the other sections */
-    .pro-slider {
-      padding: 25px;
-      border: 1px solid rgba(91, 183, 255, .23);
-      border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 90% 0%, rgba(0, 210, 255, .10), transparent 48%),
-        linear-gradient(145deg, rgba(14, 39, 66, .72), rgba(7, 22, 41, .64));
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .pro-slider-top, .pro-slider-controls, .pro-slider-arrows {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .pro-slider-top { margin-bottom: 20px; }
-    .pro-slider-label, .pro-counter, .pro-slider-hint {
-      color: var(--muted);
-      font-size: .7rem;
-      letter-spacing: .13em;
-      font-weight: 750;
-    }
-    .pro-counter { color: var(--cyan); font-variant-numeric: tabular-nums; }
-    .pro-track { display: grid; }
-    .pro-card {
-      display: none;
-      min-height: 325px;
-      padding: clamp(22px, 4vw, 38px);
-      border: 1px solid rgba(91, 183, 255, .20);
-      border-radius: 17px;
-      background: linear-gradient(135deg, rgba(13, 49, 79, .82), rgba(5, 19, 37, .72));
-      animation: proCardIn .28s ease both;
-    }
-    .pro-card.active { display: flex; flex-direction: column; align-items: flex-start; }
-    .pro-card-icon {
-      display: grid; place-items: center; width: 54px; height: 54px;
-      margin-bottom: 23px; border-radius: 16px;
-      color: var(--cyan); font-size: 1.8rem;
-      border: 1px solid rgba(96, 194, 255, .25);
-      background: rgba(49, 163, 232, .12);
-    }
-    .pro-card-category {
-      color: var(--cyan); font-size: .7rem; letter-spacing: .12em;
-      font-weight: 800; margin-bottom: 9px;
-    }
-    .pro-card h3 { margin: 0 0 10px; font-size: clamp(1.45rem, 4vw, 2rem); letter-spacing: -.035em; }
-    .pro-card p { max-width: 650px; margin: 0 0 19px; color: var(--muted); font-size: .95rem; }
-    .pro-card-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
-    .pro-card-tags span {
-      padding: 5px 9px; border-radius: 999px;
-      border: 1px solid var(--line); color: #bfe9ff;
-      background: rgba(35, 112, 168, .1); font-size: .72rem;
-    }
-    .pro-card-link {
-      display: inline-flex; align-items: center; justify-content: space-between; gap: 24px;
-      margin-top: auto; min-width: 205px; padding: 12px 16px;
-      border-radius: 11px; color: #031320;
-      background: linear-gradient(110deg, #65e7ff, #58b9ff);
-      font-size: .9rem; font-weight: 800;
-      transition: transform .2s, box-shadow .2s;
-    }
-    .pro-card-link span { font-size: 1.2rem; }
-    .pro-card-link:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(47, 174, 255, .2); }
-    .pro-slider-controls { margin-top: 22px; }
-    .pro-dots { display: flex; align-items: center; gap: 9px; }
-    .pro-dot {
-      width: 9px; height: 9px; padding: 0; border: 0; border-radius: 20px;
-      background: #42617d; cursor: pointer;
-      transition: width .2s, background .2s;
-    }
-    .pro-dot.active { width: 26px; background: var(--cyan); }
-    .pro-dot:focus-visible, .pro-slider-arrows button:focus-visible, .pro-card-link:focus-visible {
-      outline: 2px solid var(--cyan); outline-offset: 4px;
-    }
-    .pro-slider-arrows button {
-      display: grid; place-items: center; width: 42px; height: 42px;
-      border: 1px solid var(--line); border-radius: 50%;
-      color: var(--text); background: rgba(13, 36, 62, .52);
-      font-size: 1.25rem; cursor: pointer;
-      transition: background .2s, border-color .2s, color .2s;
-    }
-    .pro-slider-arrows button:hover { color: #031320; background: var(--cyan); border-color: var(--cyan); }
-    .pro-slider-hint { margin: 20px 0 0; font-size: .64rem; }
-    @keyframes proCardIn {
-      from { opacity: 0; transform: translateY(7px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @media (max-width: 600px) {
-      .pro-slider { padding: 15px; border-radius: 17px; }
-      .pro-card { min-height: 340px; padding: 21px; }
-      .pro-card-link { width: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .pro-card { animation: none; }
-      .pro-dot, .pro-card-link, .pro-slider-arrows button { transition: none; }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="#home" aria-label="Chitransh home">
-        <span class="brand-mark">CG</span>
-        <span>Chitransh Ganesh Yadav<small>Web developer Â· Coder</small></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation">â˜° Menu</button>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#personal">Personal</a>
-        <a href="#public">Public</a>
-        <a href="#professional">Professional</a>
-        <a href="#about">About</a>
-      </nav>
+  <main class="shell">
+    <div class="topline">
+      <div class="mark"><span class="mark-symbol">CG</span><span>Website directory</span></div>
+      <div class="status">All links in one place</div>
     </div>
-  </header>
 
-  <main>
-    <div class="wrap">
-      <section class="hero" id="home">
-        <div>
-          <div class="eyebrow"><span class="pulse"></span> Digital portfolio </div>
-          <h1>Building ideas into <span class="gradient-text">digital experiences.</span></h1>
-          <p class="hero-copy">Hi, I am Chitransh ~ a student, web developer and coder who enjoys building websites, interactive tools and creative web projects. Explore my personal spaces, public projects and professional work below.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#personal">Explore my websites <span aria-hidden="true">At→</span></a>
-            <a class="btn btn-quiet" href="#about">A little about me</a>
-          </div>
-        </div>
-        <div class="hero-visual" aria-label="Portfolio profile card">
-          <div class="orb"></div>
-          <div class="profile-card">
-            <div class="avatar">CG</div>
-            <h2>Chitransh Ganesh Yadav</h2>
-            <p>Student •Web Developer •Creator</p>
-            <div class="mini-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Creative coding</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="personal">
-        <div class="section-head reveal">
-          <div><div class="section-kicker">01 / Personal spaces</div><h2 class="section-title">My personal websites</h2></div>
-          <p class="section-description">Personal pages and profiles that introduce me, my interests and the things I'm working on.</p>
-        </div>
-        <div class="cards">
-          <article class="project-card reveal">
-            <div class="card-top"><div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div><span class="type-label">Personal portfolio</span></div>
-            <h3>Chitransh Ganesh Yadav</h3><p>My personal page with information about me and my work.</p>
-            <a class="card-link" href="https://sites.google.com/view/chitranshganeshyadav/me" target="_blank" rel="noopener noreferrer">Visit website <span>At→</span></a>
-          </article>
-                    <article class="project-card reveal">
-            <div class="card-top"><div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9 21v-7h6v7"/></svg></div><span class="type-label">Personal site</span></div>
-            <h3>Champion Singh</h3><p>A personal website hosted on Google Sites.</p>
-            <a class="card-link" href="https://sites.google.com/view/championsingh/home" target="_blank" rel="noopener noreferrer">Visit website <span>At→</span></a>
-          </article>
-          
-          
-        </div>
-      </section>
-
-      <section id="public">
-        <div class="section-head reveal">
-          <div><div class="section-kicker">02 / Public projects</div><h2 class="section-title">Made to be explored</h2></div>
-          <p class="section-description">Public-facing websites and projects that visitors can open,explore and edit.</p>
-        </div>
-        <div class="cards">
-          <article class="project-card reveal">
-            <div class="card-top"><div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div><span class="type-label">Public website</span></div>
-            <h3>Champion King</h3><p>A public Google Sites page, linked here for visitors to access.</p>
-            <a class="card-link" href="https://sites.google.com/view/championking/home" target="_blank" rel="noopener noreferrer">Visit website <span>At→</span></a>
-          </article>
-          <article class="project-card empty-card reveal">
-            <div class="card-top"><div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></div><span class="type-label">Add later</span></div>
-            <h3>Text Information</h3><p>Onlime freely available docs are used here..
-            </p>
-            <a class="card-link" href="https://chitransh-maths.github.io/You-tube2520/">Text related edits<span>At→</span></a>
-          </article>
-        </div>
-      </section>
-
-      <section id="professional">
-        <div class="section-head reveal">
-          <div><div class="section-kicker">03 / Professional work</div><h2 class="section-title">Selected work & experiments</h2></div>
-          <p class="section-description">Explore my websites, interactive tools, creative projects and AI experiments.</p>
-        </div>
-
-        <div class="pro-slider reveal">
-          <div class="pro-slider-top">
-            <span class="pro-slider-label">FEATURED PROJECT</span>
-            <span class="pro-counter"><span id="proCurrent">01</span> / 05</span>
-          </div>
-
-          <div class="pro-track">
-            <article class="pro-card active" aria-hidden="false">
-              <div class="pro-card-icon" aria-hidden="true">⚛</div>
-              <span class="pro-card-category">EDUCATION · WEBSITE</span>
-              <h3>SPY Science Classes</h3>
-              <p>An educational website for science classes, learning resources and academic information.</p>
-              <div class="pro-card-tags"><span>Science</span><span>Education</span><span>Website</span></div>
-              <a class="pro-card-link" href="https://sites.google.com/view/spy-science-classes/home" target="_blank" rel="noopener noreferrer">Explore website <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="pro-card" aria-hidden="true">
-              <div class="pro-card-icon" aria-hidden="true">✦</div>
-              <span class="pro-card-category">PERSONAL BRAND · WEBSITE</span>
-              <h3>Chitransh Yadav</h3>
-              <p>A personal website showcasing my online presence, work and digital projects.</p>
-              <div class="pro-card-tags"><span>Personal website</span><span>Google Sites</span></div>
-              <a class="pro-card-link" href="https://sites.google.com/view/chitranshyadav/home" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="pro-card" aria-hidden="true">
-              <div class="pro-card-icon" aria-hidden="true">◎</div>
-              <span class="pro-card-category">INTERACTIVE TOOL · WEB APP</span>
-              <h3>Space Weight Calculator</h3>
-              <p>An interactive calculator to explore how your weight changes on different worlds in our solar system.</p>
-              <div class="pro-card-tags"><span>Space</span><span>Calculator</span><span>Interactive</span></div>
-              <a class="pro-card-link" href="https://chitransh6164.github.io/space-weight-calculator/" target="_blank" rel="noopener noreferrer">Launch calculator <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="pro-card" aria-hidden="true">
-              <div class="pro-card-icon" aria-hidden="true">◈</div>
-              <span class="pro-card-category">WEB DESIGN · WEBSITE</span>
-              <h3>Champion Singh</h3>
-              <p>A website project created to establish an online presence and present information on the web.</p>
-              <div class="pro-card-tags"><span>Web design</span><span>Digital presence</span></div>
-              <a class="pro-card-link" href="https://championsingh.website3.me/" target="_blank" rel="noopener noreferrer">View website <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="pro-card" aria-hidden="true">
-              <div class="pro-card-icon" aria-hidden="true">✳</div>
-              <span class="pro-card-category">ARTIFICIAL INTELLIGENCE</span>
-              <h3>AI Chatbot</h3>
-              <p>An AI-powered conversational assistant that visitors can open and interact with.</p>
-              <div class="pro-card-tags"><span>AI</span><span>Chatbot</span><span>Conversation</span></div>
-              <a class="pro-card-link" href="https://www.chatbase.co/chatbot-iframe/3DlzYb2Sdi2fxf18gCAxL" target="_blank" rel="noopener noreferrer">Chat with AI <span aria-hidden="true">↗</span></a>
-            </article>
-  </div>
-
-        <div class="pro-slider-controls">
-            <div class="pro-dots" aria-label="Choose a project">
-              <button type="button" class="pro-dot active" data-project="0" aria-label="Project 1" aria-pressed="true"></button>
-              <button type="button" class="pro-dot" data-project="1" aria-label="Project 2" aria-pressed="false"></button>
-              <button type="button" class="pro-dot" data-project="2" aria-label="Project 3" aria-pressed="false"></button>
-              <button type="button" class="pro-dot" data-project="3" aria-label="Project 4" aria-pressed="false"></button>
-              <button type="button" class="pro-dot" data-project="4" aria-label="Project 5" aria-pressed="false"></button>
-            </div>
-            <div class="pro-slider-arrows">
-              <button type="button" id="proPrevious" aria-label="Previous project">←</button>
-              <button type="button" id="proNext" aria-label="Next project">→</button>
-            </div>
-          </div>
-          <p class="pro-slider-hint">CHOOSE A PROJECT · OPEN TO EXPLORE ↗</p>
-        </div>
-      </section>        
-
-            <section id="about">
-        <div class="section-head reveal">
-          <div><div class="section-kicker">04 / About</div><h2 class="section-title">Curious by nature. Building by code.</h2></div>
-        </div>
-        <div class="about-panel reveal">
-          <div><h3>A little about me</h3><p>I'm Chitransh Ganesh Yadav, a student who enjoys learning web development and turning ideas into useful, engaging online experiences. This portfolio brings my different websites together in one place. I'm always learning, improving and experimenting with new ideas.</p></div>
-          <div class="skill-list" aria-label="Skills and interests"><span class="skill">HTML & semantic markup</span><span class="skill">CSS & responsive design</span><span class="skill">JavaScript</span><span class="skill">UI design</span><span class="skill">Web experiments</span><span class="skill">Problem solving</span></div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <div class="contact-panel reveal">
-          <div><h2>Have a project idea?</h2><p>Email me through the following...</p></div>
-          <a class="btn btn-primary" href="chitransh202504@gmail.com">View my work <span aria-hidden="true">At→</span></a>
-        </div>
-      </section>
+    <div class="list" aria-label="Websites">
+      <article class="site" style="--delay:40ms">
+        <span class="number">01</span>
+        <div><h2 class="site-name">CHITRANSH GANESH YADAV</h2><div class="site-type">MY PHOTOS</div></div>
+        <a class="open-button" href="https://sites.google.com/view/chitranshganeshyadav/me" target="_blank" rel="noopener noreferrer">OPEN <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="site" style="--delay:90ms">
+        <span class="number">02</span>
+        <div><h2 class="site-name">CHAMPION SINGH</h2><div class="site-type">PERSONAL WEBSITE</div></div>
+        <a class="open-button" href="https://sites.google.com/view/championsingh/home" data-locked-site="true" target="_blank" rel="noopener noreferrer">OPEN <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="site" style="--delay:140ms">
+        <span class="number">03</span>
+        <div><h2 class="site-name">VISUAL INFORMATION</h2><div class="site-type">PUBLIC WEBSITE</div></div>
+        <a class="open-button" href="https://sites.google.com/view/championking/home" target="_blank" rel="noopener noreferrer">OPEN <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="site" style="--delay:190ms">
+        <span class="number">04</span>
+        <div><h2 class="site-name">TEXT INFORMATION</h2><div class="site-type">PUBLIC RESOURCE</div></div>
+        <a class="open-button" href="https://chitransh-maths.github.io/You-tube2520/" target="_blank" rel="noopener noreferrer">OPEN <span aria-hidden="true">↗</span></a>
+      </article>
     </div>
+
+    <details class="more-sites">
+      <summary><span>＋</span> MORE WEBSITES <small>05–09</small></summary>
+      <div class="more-options">
+        <a class="more-option" href="https://sites.google.com/view/spy-science-classes/home" target="_blank" rel="noopener noreferrer"><span>05</span> SPY SCIENCE CLASSES <b>↗</b></a>
+        <a class="more-option" href="https://sites.google.com/view/chitranshyadav/home" target="_blank" rel="noopener noreferrer"><span>06</span> FAREWELL WEBSITE <b>↗</b></a>
+        <a class="more-option" href="https://chitransh6164.github.io/space-weight-calculator/" target="_blank" rel="noopener noreferrer"><span>07</span> SPACE WEIGHT CALCULATOR <b>↗</b></a>
+        <a class="more-option" href="https://championsingh.website3.me/" target="_blank" rel="noopener noreferrer"><span>08</span> EDUCONNECT <b>↗</b></a>
+        <a class="more-option" href="https://www.chatbase.co/chatbot-iframe/3DlzYb2Sdi2fxf18gCAxL" target="_blank" rel="noopener noreferrer"><span>09</span> AI CHATBOT <b>↗</b></a>
+      </div>
+    </details>
+
+    <footer>© <span id="year"></span> CHITRANSH GANESH YADAV</footer>
   </main>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <span>Â© <span id="year"></span> Chitransh Ganesh Yadav. Built with curiosity and code.</span>
-      <a class="back-top" href="#home">Back to top â†‘</a>
-    </div>
-  </footer>
+  <dialog class="lock-dialog" id="siteLock" aria-labelledby="lockTitle">
+    <form id="lockForm">
+      <h2 id="lockTitle">PASSWORD REQUIRED</h2>
+      <p>Enter the password to open this website.</p>
+      <input id="sitePassword" type="password" placeholder="Enter password" autocomplete="current-password" required>
+      <p class="lock-error" id="lockError" aria-live="polite"></p>
+      <div class="lock-actions">
+        <button type="button" id="cancelLock">CANCEL</button>
+        <button type="submit">UNLOCK</button>
+      </div>
+    </form>
+  </dialog>
 
   <script>
-    // Mobile navigation
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const lockedLink = document.querySelector('[data-locked-site="true"]');
+    const lockDialog = document.getElementById("siteLock");
+    const lockForm = document.getElementById("lockForm");
+    const passwordInput = document.getElementById("sitePassword");
+    const lockError = document.getElementById("lockError");
 
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-      menuToggle.textContent = isOpen ? 'âœ• Close' : 'â˜° Menu';
+    lockedLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      passwordInput.value = "";
+      lockError.textContent = "";
+      lockDialog.showModal();
+      passwordInput.focus();
     });
 
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation');
-        menuToggle.textContent = 'â˜° Menu';
-      });
-    });
-
-    // Reveal cards gently as they enter the viewport; keep content visible without observer support.
-    const revealItems = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries, currentObserver) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            currentObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      revealItems.forEach(item => observer.observe(item));
-    } else {
-      revealItems.forEach(item => item.classList.add('visible'));
-    }
-
-
-    // Professional project slider
-    const proSection = document.getElementById('professional');
-    if (proSection) {
-      const proCards = Array.from(proSection.querySelectorAll('.pro-card'));
-      const proDots = Array.from(proSection.querySelectorAll('.pro-dot'));
-      const proCurrent = proSection.querySelector('#proCurrent');
-      const proPrevious = proSection.querySelector('#proPrevious');
-      const proNext = proSection.querySelector('#proNext');
-      let proIndex = 0;
-
-      function showProProject(nextIndex) {
-        proIndex = (nextIndex + proCards.length) % proCards.length;
-        proCards.forEach((card, i) => {
-          const active = i === proIndex;
-          card.classList.toggle('active', active);
-          card.setAttribute('aria-hidden', String(!active));
-        });
-        proDots.forEach((dot, i) => {
-          const active = i === proIndex;
-          dot.classList.toggle('active', active);
-          dot.setAttribute('aria-pressed', String(active));
-        });
-        proCurrent.textContent = String(proIndex + 1).padStart(2, '0');
+    document.getElementById("cancelLock").addEventListener("click", () => lockDialog.close());
+    lockForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (passwordInput.value === "chitransh") {
+        lockDialog.close();
+        window.open(lockedLink.href, "_blank", "noopener,noreferrer");
+      } else {
+        lockError.textContent = "Incorrect password. Please try again.";
+        passwordInput.select();
       }
-
-      proPrevious.addEventListener('click', () => showProProject(proIndex - 1));
-      proNext.addEventListener('click', () => showProProject(proIndex + 1));
-      proDots.forEach((dot, i) => dot.addEventListener('click', () => showProProject(i)));
-      showProProject(0);
-    }
-
-    document.getElementById('year').textContent = new Date().getFullYear();
+    });
   </script>
 </body>
 </html>
